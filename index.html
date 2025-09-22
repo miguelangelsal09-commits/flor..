@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Girasol Noche Estrellada</title>
+<style>
+body{margin:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Arial,sans-serif;color:white;text-align:center;
+background: linear-gradient(#0a0a30,#1a1a50);}
+.texto-arriba{font-size:28px;margin-bottom:20px;font-weight:bold;text-shadow:1px 1px 3px black;}
+.flor{position:relative;width:260px;height:260px;animation:balanceo 4s ease-in-out infinite;z-index:1;}
+.petalo{position:absolute;width:60px;height:100px;background:orange;border-radius:1000%;top:15%;left:40%;transform-origin:center bottom;z-index:1;box-shadow:0 0 15px rgba(255,200,0,0.7);}
+.petalo:nth-child(1){transform:rotate(0deg) translateY(-50px);}
+.petalo:nth-child(2){transform:rotate(20deg) translateY(-50px);}
+.petalo:nth-child(3){transform:rotate(40deg) translateY(-50px);}
+.petalo:nth-child(4){transform:rotate(60deg) translateY(-50px);}
+.petalo:nth-child(5){transform:rotate(80deg) translateY(-50px);}
+.petalo:nth-child(6){transform:rotate(100deg) translateY(-50px);}
+.petalo:nth-child(7){transform:rotate(120deg) translateY(-50px);}
+.petalo:nth-child(8){transform:rotate(140deg) translateY(-50px);}
+.petalo:nth-child(9){transform:rotate(160deg) translateY(-50px);}
+.petalo:nth-child(10){transform:rotate(180deg) translateY(-50px);}
+.petalo:nth-child(11){transform:rotate(200deg) translateY(-50px);}
+.petalo:nth-child(12){transform:rotate(220deg) translateY(-50px);}
+.petalo:nth-child(13){transform:rotate(240deg) translateY(-50px);}
+.petalo:nth-child(14){transform:rotate(260deg) translateY(-50px);}
+.petalo:nth-child(15){transform:rotate(280deg) translateY(-50px);}
+.petalo:nth-child(16){transform:rotate(300deg) translateY(-50px);}
+.petalo:nth-child(17){transform:rotate(320deg) translateY(-50px);}
+.petalo:nth-child(18){transform:rotate(340deg) translateY(-50px);}
+.centro{position:absolute;width:120px;height:120px;background:radial-gradient(circle,#FFD700 30%,#FF8C00 90%);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;box-shadow:0 0 30px rgba(255,255,100,0.7);}
+.tallo{width:30px;height:250px;background:linear-gradient(#0d730d,#046b04);margin:0 auto;position:relative;top:-30px;border-radius:10px;z-index:-1;}
+.hoja{position:absolute;width:90px;height:60px;background:radial-gradient(circle at center,#4caf50,#0f700f);border-radius:50%;top:90px;z-index:0;}
+.hoja.izquierda{left:-80px;transform:rotate(-20deg);}
+.hoja.derecha{right:-80px;transform:rotate(20deg);}
+.texto-abajo{font-size:22px;margin-top:20px;font-weight:bold;text-shadow:1px 1px 3px black;}
+@keyframes balanceo{0%,100%{transform:rotate(0deg);}25%{transform:rotate(3deg);}50%{transform:rotate(0deg);}75%{transform:rotate(-3deg);}}
+.corazon{position:absolute;color:#ff99cc;font-size:18px;animation:subir 6s linear forwards;opacity:0.8;pointer-events:none;}
+.estrella{position:absolute;color:#ffff88;font-size:16px;animation:subir 7s linear forwards;opacity:0.9;pointer-events:none;}
+@keyframes subir{0%{transform:translateY(0) scale(1);opacity:1;}100%{transform:translateY(-120vh) scale(1.5);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="texto-arriba">Cuando esta flor se marchite</div>
+<div class="flor">
+<div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+<div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+<div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+<div class="petalo"></div><div class="petalo"></div><div class="petalo"></div><div class="petalo"></div>
+<div class="petalo"></div><div class="petalo"></div>
+<div class="centro"></div>
+</div>
+<div class="tallo"><div class="hoja izquierda"></div><div class="hoja derecha"></div></div>
+<div class="texto-abajo">dejaras de ser una creida</div>
+<div id="contenedor-corazones"></div>
+<script>
+function crearCorazon(){
+const c=document.createElement("div");c.classList.add("corazon");c.innerHTML="❤";
+c.style.left=Math.random()*100+"vw";c.style.fontSize=(10+Math.random()*30)+"px";c.style.animationDuration=(3+Math.random()*7)+"s";
+document.getElementById("contenedor-corazones").appendChild(c);
+setTimeout(()=>{c.remove();},10000);}
+function crearEstrella(){
+const e=document.createElement("div");e.classList.add("estrella");e.innerHTML="⭐";
+e.style.left=Math.random()*100+"vw";e.style.fontSize=(10+Math.random()*20)+"px";e.style.animationDuration=(4+Math.random()*6)+"s";
+document.getElementById("contenedor-corazones").appendChild(e);
+setTimeout(()=>{e.remove();},10000);}
+setInterval(crearCorazon,700);
+setInterval(crearEstrella,1000);
+</script>
+</body>
+</html>
